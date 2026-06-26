@@ -1,0 +1,46 @@
+<div class="container">
+  <div class="header">
+    <button (click)="toggleTheme()">{{ themeService.isDarkMode() ? 'Light Mode' : 'Dark Mode' }}</button>
+  </div>
+<ul>
+  <li *ngFor="let foodlist of food()">
+    {{ foodlist.strCategory }}
+  </li>
+</ul>
+<input #foodInput type="text" placeholder="Enter Food Category">
+<button type="button" (click)="onSubmit(foodInput.value)">Search</button>
+
+<div *ngIf="foodList().length > 0">
+  <h2>Choose Food Item</h2>
+
+<select [(ngModel)]="choosedItem">
+  <option *ngFor="let food of foodList()" [value]="food.strMeal">
+    {{ food.strMeal }}
+  </option>
+</select>
+
+<h3>Price Per Quantity</h3>
+
+<input
+  *ngIf="getPrice(choosedItem) !== null"
+  type="text"
+  [value]="getPrice(choosedItem)"
+  readonly
+>
+<input type="number" placeholder="Enter Number Of Items" [(ngModel)]="quantity" min="1">
+<button (click)="AddtoCart()">Add to Cart</button>
+
+<h3>Cart</h3>
+
+<ul>
+  <li *ngFor="let item of cart">
+    {{ item.name }} -
+    Qty: {{ item.quantity }} -
+    ₹{{ item.price }}
+  </li>
+</ul>
+
+<button (click)="ClicktoPay()">Click to Pay</button>
+
+</div>
+</div>

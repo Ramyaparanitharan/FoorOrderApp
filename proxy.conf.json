@@ -1,0 +1,10 @@
+{
+  "/api/themealdb": {
+    "target": "https://www.themealdb.com",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/api/themealdb": ""
+    }
+  }
+}
